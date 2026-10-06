@@ -4,7 +4,7 @@
 // @name:nl        Twitter: oude naam en logo terugbrengen
 // @name:es        Twitter: recupera el nombre y el logotipo antiguos
 // @namespace      https://github.com/rybak
-// @version        31.4
+// @version        32
 // @description    Changes the logo, tab name, and naming of "tweets" on Twitter
 // @description:de Ändert das Logo, den Tab-Namen und die Benennung von „Tweets“ auf Twitter
 // @description:nl Wijzigt het logo, de tabbladnaam en de naamgeving van "tweets" op Twitter
@@ -283,12 +283,17 @@
 	}
 
 	/*
-	 * Tab "Tweets" in profiles
+	 * Tabs "Tweets" and "Retweets" in profiles
 	 */
-	function renameNavTabTweets() {
+	function renameNavTabs() {
 		uniqueWaitForElement('main nav [data-testid="ScrollSnap-List"] > div:first-child span').then(tweetsTabName => {
 			if (tweetsTabName.innerText == "Posts") {
 				tweetsTabName.innerHTML = "Tweets";
+			}
+		});
+		uniqueWaitForElement('main nav [data-testid="ScrollSnap-List"] > div:has(a[href$="/reposts"]) span').then(tweetsTabName => {
+			if (tweetsTabName.innerText == "Reposts") {
+				tweetsTabName.innerHTML = "Retweets";
 			}
 		});
 	}
@@ -848,8 +853,8 @@
 		// targets for renaming on a user's profile
 		if (isAProfilePage()) {
 			renameProfileTweetsCounter();
-			setTimeout(renameNavTabTweets, 0);
-			setTimeout(renameNavTabTweets, 1000);
+			setTimeout(renameNavTabs, 0);
+			setTimeout(renameNavTabs, 1000);
 		}
 
 		// adding to your own thread
