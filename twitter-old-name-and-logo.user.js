@@ -4,7 +4,7 @@
 // @name:nl        Twitter: oude naam en logo terugbrengen
 // @name:es        Twitter: recupera el nombre y el logotipo antiguos
 // @namespace      https://github.com/rybak
-// @version        32.1
+// @version        32.2
 // @description    Changes the logo, tab name, and naming of "tweets" on Twitter
 // @description:de Ändert das Logo, den Tab-Namen und die Benennung von „Tweets“ auf Twitter
 // @description:nl Wijzigt het logo, de tabbladnaam en de naamgeving van "tweets" op Twitter
@@ -214,10 +214,10 @@
 	}
 
 	/*
-	 * Replaces all tab icons, shortcut icons, and favicons
-	 * with given `newUrl`.
+	 * Replaces all tab icons, shortcut icons, and favicons.
 	 */
-	function setFavicon(newUrl) {
+	function setFavicon() {
+		const newUrl = TWITTER_2012_ICON_URL;
 		const faviconNodes = document.querySelectorAll(FAVICON_SELECTOR);
 		if (!faviconNodes || faviconNodes.length == 0) {
 			error("Cannot find favicon elements.");
@@ -913,7 +913,8 @@
 	replaceLogo();
 	rename();
 	uniqueWaitForElement(FAVICON_SELECTOR).then(ignored => {
-		setFavicon(TWITTER_2012_ICON_URL);
+		setFavicon();
+		setTimeout(setFavicon, 1000);
 		setUpRenamer();
 	});
 })();
